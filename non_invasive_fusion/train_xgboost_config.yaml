@@ -1,0 +1,27 @@
+
+device: cuda:0
+seed: 1000
+modality: lab_results # ecg
+severity: 70
+
+ecg_encoder:
+  encoder_type: otis_v2
+  tokens_to_use: cls
+  seconds: 10
+  checkpoint: /home/nikolac/non-invasive-stenosis-cls/ecg/otis_weights/otisv2_base.pth
+  freeze: True
+
+
+
+lab_max_turnaround_time: -1
+lab_results_selection: all #
+lab_min_occurence_perc: 0
+suffix: 
+
+# XGBoost Parameters
+n_estimators: 100
+max_depth: 3
+learning_rate: 0.1
+subsample: 0.8
+colsample_bytree: 0.8
+gamma: 0.1

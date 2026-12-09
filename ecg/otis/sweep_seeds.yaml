@@ -1,0 +1,17 @@
+project: otis
+entity: nikolacenic
+program: sweep_wrapper.py
+method: grid
+metric:
+  name: val/auroc
+  goal: maximize
+parameters:
+  config_id:
+    values: [0, 1, 2, 3]
+  seed:
+    values: [42, 43, 44]
+command:
+  - ${env}
+  - python
+  - ${program}
+  - ${args}

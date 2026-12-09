@@ -1,0 +1,33 @@
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.safetensors
+
+# Logs
+*.log
+logs/
+wandb/
+outputs/
+reports/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.venv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Training Outputs
+non_invasive_fusion/non-invasive-training/
+
+

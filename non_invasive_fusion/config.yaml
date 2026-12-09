@@ -1,0 +1,73 @@
+defaults:
+  - base_config  # explicit reference to your registered schema name
+  - _self_
+
+device: cuda:0  # FIX
+seed: 0  # FIX
+epochs: 30
+eval_iterations: 100
+compile: false  # FIX
+embed_dim: # set dynamically
+batch_size: 64 
+workers: 8 
+approach: ADAPTERS
+test: true # FIX
+train: true # FIX
+weighted_loss: false # FIX
+
+data:
+  source: KLINIKUM
+  task: Stenosis
+  severity: [25,90] #null
+  num_of_samples: -1 # FIX
+  num_folds: 5
+  require_all_tests: False
+  use_lab_tests: True
+  lab_results_selection: RANDOM_SELECTION #uses one in training all in val
+  relevant_lab_results: # set dynamically
+optim:
+  type: ADAMW
+  lr: 1e-4
+  grad_clip: 3.0 
+  weight_decay: 1e-5
+  grad_accumulation: 4 # FIX
+  scheduler: WARMUP_COSINE # FIX
+  warmup_pct: 0.1 # FIX
+  lora_reg_weight: 0.0
+
+ecg_encoder:  # FIX
+  encoder_type: OTIS_V2
+  size: base
+  checkpoint: STENOSIS
+  seconds: 10
+  freeze: true
+
+lab_results_encoder:  # FIX
+  encoder_type: FOURIER 
+  freeze: false
+
+fusion_encoder: # only for concat approach
+  attention_heads: 4
+  transformer_layers: 4
+
+adapters:
+  hypernet_model_size: M
+  merge_adapters: RANK_STACK # TUNNED
+  type: LORA
+  layer_selection_strategy: ALL # TUNNED
+  scalling: 1.0
+  rank: 64 # TUNNED
+  num_of_adapters: 3 # FIXED
+  layer_emb_dim: 64 # TUNNED
+  module_emb_dim: 16 # TUNNED
+
+  head_in_size:  # set dynamically
+  head_use_bias: true
+  dropout: 0.0
+  zero_init_head: true 
+  max_norm: 5
+  norm_type: norm_1 
+  init_betas_as_ones: true
+
+load_ecg_lora: true
+suffix: 
