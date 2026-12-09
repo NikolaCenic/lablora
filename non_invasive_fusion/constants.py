@@ -92,7 +92,7 @@ class KlinikumFiles(str, Enum):
     
 
     
-RAW_LABELS_CSV = "/home/nikolac/non-invasive-stenosis-cls/echo_ecg_pretrain/data/raw_data/XA_Angio_data.csv"
+RAW_LABELS_CSV = "/home/nikolac/lablora/non_invasive_fusion/data/XA_Angio_data.csv"
 
 class LabResultsSelection(str, Enum):
     ALL = 'all'
