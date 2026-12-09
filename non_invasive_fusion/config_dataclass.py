@@ -1,7 +1,7 @@
-from dataclasses import dataclass, field
-from typing import List, Optional, Any, Union
+from dataclasses import dataclass
+from typing import Optional, Any
 from omegaconf import OmegaConf, ListConfig
-from non_invasive_fusion.constants import  Approach, LabResultsSelection, HyperNetLayerSelectionStrategy,MergeAdapters, Optimizer, Scheduler, TrainDatasets, HyperNetModelSize
+from non_invasive_fusion.constants import  Approach, LabResultsSelection,MergeAdapters, Optimizer, Scheduler, TrainDatasets, HyperNetModelSize
 from ecg.constants import ECGEncoderType, AdapterType,ECGCheckpoint
 from lab_results.constants import LabResultsEncoderType
 

@@ -8,7 +8,7 @@ ecg_encoder:
   encoder_type: otis_v2
   tokens_to_use: cls
   seconds: 10
-  checkpoint: /home/nikolac/non-invasive-stenosis-cls/ecg/otis_weights/otisv2_base.pth
+  checkpoint: ../ecg/otis_weights/otisv2_base.pth
   freeze: True
 
 

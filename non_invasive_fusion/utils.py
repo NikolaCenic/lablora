@@ -4,7 +4,7 @@ import random
 from typing import List
 import torch.optim as optim
 from torch.utils.data import DataLoader
-from non_invasive_fusion.constants import TrainSetting, TrainDatasets, Optimizer, Scheduler, LabResultsSelection
+from non_invasive_fusion.constants import TrainSetting, TrainDatasets, Optimizer, Scheduler
 from lab_results.constants import LabResultsEncoderType
 from non_invasive_fusion.datasets.klinikum import KlinikumNonInvasiveDataset
 
@@ -237,7 +237,7 @@ def create_loaders(cfg, fold=0):
                             
             )
 
-        if cfg.test:
+    if cfg.test:
             test_dataset = KlinikumNonInvasiveDataset(
                 task=cfg.data.task,
                 setting=TrainSetting.TEST,

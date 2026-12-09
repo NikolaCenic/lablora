@@ -271,6 +271,6 @@ def plot_lab_test_counts_for_folds(fold=0):
         ax.tick_params(axis='x', rotation=45)
         
     plt.tight_layout()
-    plot_path = f"/home/nikolac/non-invasive-stenosis-cls/non_invasive_fusion/datasets/lab_test_counts_fold_{fold}.png"
+    plot_path = f"lab_test_counts_fold_{fold}.png"
     plt.savefig(plot_path)
     print(f"Saved plot to {plot_path}")

@@ -1,6 +1,6 @@
-# LabLoRA: Non-Invasive Stenosis Classification
+# LabLoRA: Lab-Test-Guided Low-Rank Adaptation of ECG Encoders for Coronary Artery Stenosis Classification
 
-This codebase provides the official implementation for the paper on Non-Invasive Stenosis Classification using LabLoRA. It integrates multimodal data including ECG, Echocardiogram, and Laboratory test results to classify varying degrees of stenosis.
+Coronary artery stenosis, the narrowing of the coronary arteries, is a leading cause of myocardial infarction and a major contributor to cardiovascular mortality. The gold standard for diagnosing stenosis is X-ray coronary angiography, which, while highly accurate, is invasive, so it is only performed on patients with a strong clinical indication of stenosis. In contrast, electrocardiograms (ECGs) and lab tests are non-invasive and routinely acquired, and are part of the initial screening tests used to decide whether angiography is necessary. However, the diagnostic accuracy of clinicians based on only ECGs and lab tests remains limited, so a model that reliably predicts stenosis from these inexpensive tests would directly support early diagnosis. To this end, we propose LabLoRA, a hypernetwork-based framework that classifies stenosis using a 12-lead ECG and three lab test values: troponin, potassium, and creatinine. LabLoRA relies on sample-specific low-rank adaptations, generated from the lab tests, that enrich the diagnostic signal of the ECG. Moreover, LabLoRA is designed such that new lab tests can be added post hoc, without retraining the base model. We evaluate LabLoRA on stenosis classification using a clinical cohort across six severity thresholds. Using all three lab tests, LabLoRA outperforms the ECG-only baselines at all thresholds and achieves a higher AUC than a transformer-based fusion baseline at four of six thresholds. Among single lab tests, troponin yields the largest performance improvements. Such results show that LabLoRA effectively combines the complementary information from lab tests with the ECG signal, and is a step toward reliable non-invasive screening that spares patients from unnecessary invasive procedures.
 
 ## Environment Setup
 
@@ -33,11 +33,6 @@ To evaluate a single trained model, use the evaluation script inside `non_invasi
 ```bash
 cd non_invasive_fusion
 python eval.py
-```
-
-Or for subset evaluations:
-```bash
-./run_eval_subsets.sh
 ```
 
 ### Note

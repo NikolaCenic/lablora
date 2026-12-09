@@ -1,10 +1,9 @@
 import torch.nn as nn
 from lab_results.constants import LabResultsEncoderType, LabResultsTokensToReturn
-from lab_results.single_lab_encoder import FourierEmbedding, MLPEmbedding, PLEEmbedding, BioLordCls
+from lab_results.single_lab_encoder import FourierEmbedding, BioLordCls
 import torch
 from transformers import AutoModelForMaskedLM, AutoModel, AutoTokenizer, DataCollatorWithPadding
 from omegaconf import OmegaConf
-from torch.amp import autocast
 import torch.nn.functional as F
 from lab_results.utils import mean_pooling, format_labs_to_strings
 
@@ -56,10 +55,6 @@ class LabResultsEncoder(nn.Module):
             
             if self.encoder_type == LabResultsEncoderType.FOURIER:
                 self.model = FourierEmbedding(embed_dim=self.out_dim, n_frequencies=self.out_dim//2)
-            elif self.encoder_type == LabResultsEncoderType.MLP:
-                self.model = MLPEmbedding( embed_dim=self.out_dim)
-            elif self.encoder_type == LabResultsEncoderType.PLE:
-                self.model = PLEEmbedding( embed_dim=self.out_dim)
             elif self.encoder_type == LabResultsEncoderType.BIO_LORD_CLS:
                 self.model = BioLordCls(embed_dim=self.out_dim)
             else:

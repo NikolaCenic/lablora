@@ -2,10 +2,8 @@ import os
 import glob
 import argparse
 import torch
-from omegaconf import ListConfig
-import warnings
 from non_invasive_fusion.loss import BCELogits
-from non_invasive_fusion.constants import TrainSetting, LabResultsSelection, Approach
+from non_invasive_fusion.constants import TrainSetting, Approach
 from non_invasive_fusion.datasets.klinikum import KlinikumNonInvasiveDataset
 from non_invasive_fusion.models import LabLoRA, ECGWithLora, FusionTransformer
 from non_invasive_fusion.train import eval_epoch, prepare_batch

@@ -6,9 +6,8 @@ Three approaches implemented, all sharing the same interface:
 given a batch of raw troponin values x (shape [B], NaN = missing),
 return a [B, d] tensor.
 
-  1. PLEEmbedding      - Piecewise Linear Encoding (Gorishniy et al. 2022)
-  2. MLPEmbedding       - learned scalar -> MLP -> vector
-  3. FourierEmbedding   - sinusoidal / NeRF-style positional features
+  1. MLPEmbedding       - learned scalar -> MLP -> vector
+  2. FourierEmbedding   - sinusoidal / NeRF-style positional features
 
 Notes specific to troponin:
   - Distribution is heavily right-skewed (majority 0.003-1.553, long tail to 5).
@@ -32,7 +31,6 @@ from lab_results.utils import mean_pooling, format_labs_to_strings
 from lab_results.constants import MASK_LAB_TEST_INDEX
 import torch.nn.functional as F
 
-from lab_results.constants import TROPONIN_BINS, TROPONIN_LOG1P_MEAN, TROPONIN_LOG1P_STD
 def ple_encode(x: torch.Tensor, edges: torch.Tensor) -> torch.Tensor:
     """
     For value x in bin i (edges[i] <= x < edges[i+1]):
@@ -57,61 +55,6 @@ class SingleLabEncoderShared(nn.Module):
         test_idx = x['test_idxs'].to(self.lab_test_embedding.weight.device)
         return out + self.lab_test_embedding(test_idx)
     
-class PLEEmbedding(SingleLabEncoderShared):
-    def __init__(self,  embed_dim: int = 16):
-        
-        super().__init__(lab_test_embedding_dim=embed_dim)
-        self.n_bins = TROPONIN_BINS.shape[0] - 1
-        self.register_buffer("edges",TROPONIN_BINS)
-        self.proj = nn.Linear(self.n_bins,embed_dim)
-            
-        
-        
-    def forward(self, x: dict) -> torch.Tensor:
-        enc = ple_encode(x['values'], self.edges)
-        enc = self.proj(enc)
-        enc =self.add_lab_test_embeddings(enc, x)
-        
-        return enc
-
-
-# ---------------------------------------------------------------------------
-# 2. Learned MLP projection
-# ---------------------------------------------------------------------------
-
-class MLPEmbedding(SingleLabEncoderShared):
-    """
-    scalar -> log1p -> standardize -> small MLP -> d-dim vector.
-    mean/std should be fit on log1p(train_values); defaults below are
-    rough placeholders for the 0.003-1.553 dense troponin range.
-    """
-    def __init__(self,embed_dim: int = 16, hidden_dim: int = None):
-        
-        super().__init__(lab_test_embedding_dim=embed_dim)
-        if hidden_dim is None:
-            hidden_dim = embed_dim//2
-            
-        self.net = nn.Sequential(
-            nn.Linear(1, hidden_dim),
-            nn.ReLU(),
-            nn.Linear(hidden_dim, embed_dim),
-        )
-        
-        
-
-    def forward(self, x: dict) -> torch.Tensor:
-        lab_test_values = x['values']
-        z = ( torch.log1p(lab_test_values) - TROPONIN_LOG1P_MEAN) / TROPONIN_LOG1P_STD
-        out = self.net(z.unsqueeze(-1))
-        out = self.add_lab_test_embeddings(out, x)
-        
-        
-        return out
-
-
-# ---------------------------------------------------------------------------
-# 3. Sinusoidal / Fourier features
-# ---------------------------------------------------------------------------
 
 class FourierEmbedding(SingleLabEncoderShared):
     """

@@ -55,11 +55,9 @@ def load_and_freeze_head(model, cfg, device, fold):
                         '[25, 70]':'12_02_09:28:23-mjew-KLINIKUM-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier_25-70',
                         '[25, 90]':'12_02_09:28:22-abdf-KLINIKUM-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier_25-90',
                         '[25, 100]':'12_02_10:32:17-zabf-KLINIKUM-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier_25-100',
-                        '[50, 70]': '',        
                         '[25, 50]' :'12_05_16:21:38-lybk-KLINIKUM-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier_25-50',              
                         '[50, 50]' :'12_05_02:06:29-jrcu-KLINIKUM-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier_50-50',              
                         '[50, 90]':'12_02_09:28:23-fwia-KLINIKUM-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier_50-90',                                       
-                        '[50, 100]':'',
                         '[70, 70]':'12_02_09:28:23-jzgn-KLINIKUM-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier_70-70'} }
         }
         runs_dir = '/home/nikolac/non-invasive-stenosis-cls/non_invasive_fusion/non-invasive-training/'

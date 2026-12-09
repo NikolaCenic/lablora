@@ -28,27 +28,12 @@ class TrainSetting(str, Enum):
     TEST = "test"
 
 
-CARDIAC_TASKS =  ['Myocardial Infarction', 'Congestive Heart Failure','Periphral Vascular Disease']
-MORTALITY_SPAN_YEARS = 1
-
 
 RELEVANT_LAB_TEST =  {
     "Creatinine":'50912',
     "Potassium":'50971',
     "Troponin":'51003',
 }
-class MIMICPaths(str, Enum):
-    BASE = "/opt/data/mimic/"
-    HOSP = "/opt/data/mimic/hosp"
-    NOTE = "/opt/data/mimic/note"
-    ECG = "/opt/data/mimic/ecg"
-    CXR = "/opt/data/mimic/cxr"
-    READY_ECGS = "/opt/data/mimic/ecg/processed"
-    READY_DISCHARGE_SUMMARIES = "/opt/data/mimic/note/processed/discharge_summaries"
-    READY_LAB_RESULTS = "/opt/data/mimic/hosp/processed/labevents"
-    READY_LAB_RESULTS_PER_SUBJECT_ID = "/opt/data/mimic/hosp/processed/labevents_per_subject_id"
-
-
 
 class KlinikumFiles(str, Enum):
     LAB_TESTS = '/opt/data/CATHLAB/XA_LAB_Study_Values.csv'
