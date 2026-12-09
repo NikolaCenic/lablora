@@ -103,9 +103,6 @@ class SharedDataset(Dataset):
             'lab_results': lab_results,
             'targets': sample['target'].clone()
         }
-def load_lab_test_translation():
-    with open(KlinikumFiles.LAB_TEST_TRANSLATION_TIMELINE_AND_OCC,'r') as f:
-        return json.load(f)
 
 class KlinikumNonInvasiveDataset(SharedDataset):
     def __init__(self, setting:TrainSetting,lab_results_selection:LabResultsSelection | list[str],severity:int|tuple, use_lab_tests:bool=True,   ecg_seconds:int=10,num_of_samples :Optional[int]=None, relevant_lab_results=None, fold:int=0, require_all_tests:bool=False, task:str='Stenosis'):
@@ -132,12 +129,6 @@ class KlinikumNonInvasiveDataset(SharedDataset):
         df = df[df['LABEL'].apply(check_whether_to_use_lab_test)]
         return df[df['VALUE'].notna()]
     
-    def translate_label(self, label):
-        label = label.replace('\xa0', '').replace('---', '').strip()
-        if label not in self.lab_test_translation:
-            return 'unknown'
-        return  self.lab_test_translation[label]
-    
     def load_samples(self):
         print(f'Creating {self.setting} Dataset...')
         data = pd.read_csv(KLINIKUM_SPLITS[self.setting](self.fold))[['angio_key', 'annotation']].drop_duplicates()
@@ -152,9 +143,6 @@ class KlinikumNonInvasiveDataset(SharedDataset):
         lab_results['XA_Date'] = pd.to_datetime(lab_results['XA_Date'])
         lab_results = lab_results[lab_results['LABDatum'] < lab_results['XA_Date']]
         data = data.merge(lab_results, left_on = 'angio_key', right_on = 'XA_Study_name')
-
-        self.lab_test_translation = load_lab_test_translation()
-        data['LABEL'] = data['LABEL'].apply(self.translate_label)
         
         self.samples = []
         num_samples_prior_to_dropping = 0

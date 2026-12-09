@@ -52,7 +52,6 @@ class MIMICPaths(str, Enum):
 
 class KlinikumFiles(str, Enum):
     LAB_TESTS = '/opt/data/CATHLAB/XA_LAB_Study_Values.csv'
-    LAB_TEST_TRANSLATION_TIMELINE_AND_OCC = '/home/nikolac/non-invasive-stenosis-cls/lab_test_translation_timeline_and_occurance.json'
     ANGIO_ECG_MATCH = '/home/nikolac/stenosis-classification/stenosis_classification/data_scripts/Matched Data/ecg_angio_match.csv'
 
     
