@@ -26,22 +26,13 @@ cd non_invasive_fusion
 python train.py
 ```
 
-You can also use the provided shell scripts for specific runs, for example:
-```bash
-./run_lablora_continual_all_cause.sh
-```
-Or for XGBoost models:
-```bash
-./xgboost.sh
-```
-
 ### Evaluation
 
-To evaluate the shared head or other models, use the evaluation scripts inside `non_invasive_fusion`:
+To evaluate a single trained model, use the evaluation script inside `non_invasive_fusion`:
 
 ```bash
 cd non_invasive_fusion
-python eval_shared_head.py
+python eval.py
 ```
 
 Or for subset evaluations:
