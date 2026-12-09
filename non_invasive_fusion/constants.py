@@ -26,16 +26,13 @@ class TrainSetting(str, Enum):
     TRAIN = "train"
     VAL = "validate"
     TEST = "test"
-    TEST_REAL_WORLD = "test_real_world"
 
 
 CARDIAC_TASKS =  ['Myocardial Infarction', 'Congestive Heart Failure','Periphral Vascular Disease']
 MORTALITY_SPAN_YEARS = 1
-MIMIC_TASKS = [*CARDIAC_TASKS,'In-hospital Mortality', f'All-cause Mortality-{MORTALITY_SPAN_YEARS} years']
 
 
 RELEVANT_LAB_TEST =  {
-   # "Lactate":'50813',
     "Creatinine":'50912',
     "Potassium":'50971',
     "Troponin":'51003',
@@ -68,7 +65,6 @@ class LabResultsSelection(str, Enum):
     RANDOM_SELECTION = 'random_selection'
     ONE = 'one'
     TROPONIN = 'Troponin'
-    LACTATE = 'Lactate'
     CREATININE = 'Creatinine'
     POTASSIUM = 'Potassium'
     

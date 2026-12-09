@@ -210,48 +210,7 @@ def create_loaders(cfg, fold=0):
         np.random.seed(worker_seed)
         random.seed(worker_seed)
 
-    if cfg.data.source == TrainDatasets.MIMIC:
-        if cfg.train:
-            train_dataset = MIMICNonInvasiveDataset(
-                ecg_encoder_type=cfg.ecg_encoder.encoder_type,
-                task=cfg.data.task,
-                setting=TrainSetting.TRAIN,
-                num_of_samples=cfg.data.num_of_samples,
-                ecg_seconds=cfg.ecg_encoder.seconds,
-                lab_results_selection=cfg.data.lab_results_selection,
-                require_all_tests=cfg.data.require_all_tests,
-                use_lab_tests=cfg.data.use_lab_tests,
-                relevant_lab_results=cfg.data.relevant_lab_results,
-            )
-
-            val_dataset = MIMICNonInvasiveDataset(
-                ecg_encoder_type=cfg.ecg_encoder.encoder_type,
-                task=cfg.data.task,
-                setting=TrainSetting.VAL,
-                num_of_samples=cfg.data.num_of_samples,
-                ecg_seconds=cfg.ecg_encoder.seconds,
-                lab_results_selection=cfg.data.lab_results_selection,
-                require_all_tests=True,
-                use_lab_tests=cfg.data.use_lab_tests,
-                relevant_lab_results=cfg.data.relevant_lab_results,
-            )
-
-        if cfg.test:
-            test_dataset = MIMICNonInvasiveDataset(
-                ecg_encoder_type=cfg.ecg_encoder.encoder_type,
-                task=cfg.data.task,
-                setting=TrainSetting.TEST,
-                num_of_samples=cfg.data.num_of_samples,
-                ecg_seconds=cfg.ecg_encoder.seconds,
-                lab_results_selection=cfg.data.lab_results_selection,
-                require_all_tests=True,
-                use_lab_tests=cfg.data.use_lab_tests,
-                relevant_lab_results=cfg.data.relevant_lab_results,
-            )
-        
-
-    else:
-        if cfg.train:
+    if cfg.train:
             train_dataset = KlinikumNonInvasiveDataset(
                 task=cfg.data.task,
                 setting=TrainSetting.TRAIN,

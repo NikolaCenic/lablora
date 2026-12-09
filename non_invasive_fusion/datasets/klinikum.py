@@ -183,8 +183,6 @@ class KlinikumNonInvasiveDataset(SharedDataset):
             if group_data.empty:
                 continue
             if self.require_all_tests:
-                # in klinikum data we allow that Lactate is missing
-                #relevant_lab_tests_klinikum = [t for t in self.relevant_lab_results]# if t != 'Lactate']
                 relevant_lab_tests_klinikum = RELEVANT_LAB_TEST.keys()
                 if not all(lab in group_data['LABEL'].values for lab in relevant_lab_tests_klinikum):
                     continue

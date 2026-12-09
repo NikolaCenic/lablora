@@ -27,7 +27,6 @@
     "INR(PT)": 25,
     "Immature Granulocytes": 26,
     "L": 27,
-    "Lactate": 28,
     "Lymphocytes": 29,
     "MCH": 30,
     "MCHC": 31,
@@ -50,5 +49,5 @@
     "pCO2": 48,
     "pH": 49,
     "pO2": 50,
-    "Mask":51
+    "Mask": 51
 }
