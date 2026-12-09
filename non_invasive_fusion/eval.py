@@ -7,7 +7,7 @@ import warnings
 from non_invasive_fusion.loss import BCELogits
 from non_invasive_fusion.constants import TrainSetting, LabResultsSelection, Approach
 from non_invasive_fusion.datasets.klinikum import KlinikumNonInvasiveDataset
-from non_invasive_fusion.models import ConcatFuser, HypernetFuser, ECGWithLora, ConcatFuserLora, HypernetConcatFuser
+from non_invasive_fusion.models import LabLoRA, ECGWithLora, FusionTransformer
 from non_invasive_fusion.train import eval_epoch, prepare_batch
 from non_invasive_fusion.metrics import METRICS
 from non_invasive_fusion.config_dataclass import load_config
@@ -17,10 +17,8 @@ def load_model_from_dir(model_dir):
     cfg = load_config(config_path)
     
     device = torch.device(cfg.device if torch.cuda.is_available() else 'cpu')
-    model_cls_dict = {Approach.ADAPTERS:HypernetFuser,
-                      Approach.ADAPTERS_CONCAT_FUSER:HypernetConcatFuser,
-                      Approach.CONCAT:ConcatFuser,
-                      Approach.CONCAT_FUSER_LORA:ConcatFuserLora,
+    model_cls_dict = {Approach.ADAPTERS:LabLoRA,
+                      Approach.CONCAT_FUSER_LORA:FusionTransformer,
                       Approach.ECG_LORA:ECGWithLora}
     # Determine num_tasks
     num_tasks = 1

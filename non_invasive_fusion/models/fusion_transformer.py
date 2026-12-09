@@ -6,7 +6,7 @@ from non_invasive_fusion.models.ecg_lora import ECGWithLora
 from non_invasive_fusion.constants import RELEVANT_LAB_TEST
 from lab_results.constants import LabResultsTokensToReturn, MASK_LAB_TEST_INDEX
 
-class ConcatFuserLora(ECGWithLora):
+class FusionTransformer(ECGWithLora):
     def __init__(self, cfg, num_tasks, num_of_adapters=3):
         super().__init__(cfg, num_tasks, num_of_adapters=num_of_adapters, create_lab_results_encoder=True)
         

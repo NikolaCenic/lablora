@@ -9,10 +9,8 @@ class Modalities(str, Enum):
 
 class Approach(str, Enum):
     ECG_LORA = 'ecg_lora'
-    CONCAT = 'concat'
-    CONCAT_FUSER_LORA = 'concat_fuser_lora'
+    CONCAT_FUSER_LORA = 'fusion_transformer'
     ADAPTERS = 'adapters'
-    ADAPTERS_CONCAT_FUSER = 'adapters_concat_fuser'
     
 
     

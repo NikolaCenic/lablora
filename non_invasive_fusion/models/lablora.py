@@ -8,7 +8,7 @@ from lab_results.constants import LabResultsTokensToReturn
 from ecg.constants import ECGTokens
 from lab_results.constants import MASK_LAB_TEST_INDEX
 
-class HypernetFuser(Shared):
+class LabLoRA(Shared):
     def __init__(self, cfg, num_tasks):
         super().__init__(cfg, num_tasks)
 
@@ -97,7 +97,7 @@ if __name__ == '__main__':
     }
     
     # Initialize and test model
-    model = HypernetFuser(cfg, num_tasks=1)
+    model = LabLoRA(cfg, num_tasks=1)
     
     # Test forward pass
     output = model(x)

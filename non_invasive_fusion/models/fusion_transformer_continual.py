@@ -4,7 +4,7 @@ import json
 import os
 from lab_results.constants import MASK_LAB_TEST_INDEX
 
-class ConcatFuserEnsemble(nn.Module):
+class FusionTransformerContinual(nn.Module):
     def __init__(self, models_dict):
         super().__init__()
         self.models = nn.ModuleDict(models_dict)

@@ -17,7 +17,7 @@ import glob
 import shutil
 from ecg.constants import ECGEncoderType, HUBERT_MODELS, ECGCheckpoint
 from non_invasive_fusion.utils import set_seed, create_optimizer, create_loaders, plot_lora_norms, plot_ecgs
-from non_invasive_fusion.models import ConcatFuserLora, ConcatFuser, HypernetConcatFuser,HypernetFuser, ECGWithLora
+from non_invasive_fusion.models import FusionTransformer,LabLoRA, ECGWithLora
 from non_invasive_fusion.loss import BCELogits
 from non_invasive_fusion.config_dataclass import TrainConfig
 from non_invasive_fusion.metrics import METRICS
@@ -317,7 +317,7 @@ def eval_epoch(
                 current_step = global_step if global_step is not None else epoch * len(loader) + batch_ind
                 log_dict = {
                     #f"{log_prefix}/Loss": valid_loss,
-                    f"{log_prefix}/iteration": current_step,
+                    f"{log_prefix}/iteration": current_step
                 }
                 log_dict.update({f"{log_prefix}/{k}": v for k, v in task_losses.items()})
                 wandb.log(log_dict)
@@ -381,10 +381,8 @@ def train(cfg: TrainConfig):
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
     torch.use_deterministic_algorithms(True)
     
-    model_cls_dict = {Approach.ADAPTERS:HypernetFuser,
-                      Approach.ADAPTERS_CONCAT_FUSER:HypernetConcatFuser,
-                      Approach.CONCAT:ConcatFuser,
-                      Approach.CONCAT_FUSER_LORA:ConcatFuserLora,
+    model_cls_dict = {Approach.ADAPTERS:LabLoRA,
+                      Approach.CONCAT_FUSER_LORA:FusionTransformer,
                       Approach.ECG_LORA:ECGWithLora}
 
         
