@@ -7,7 +7,6 @@ from torch.utils.data import DataLoader
 from non_invasive_fusion.constants import TrainSetting, TrainDatasets, Optimizer, Scheduler, LabResultsSelection
 from lab_results.constants import LabResultsEncoderType
 from non_invasive_fusion.datasets.klinikum import KlinikumNonInvasiveDataset
-from non_invasive_fusion.datasets.mimic import MIMICNonInvasiveDataset
 
 from omegaconf import DictConfig
 import wandb

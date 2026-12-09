@@ -18,7 +18,6 @@ import wandb
 
 from non_invasive_fusion.constants import RELEVANT_LAB_TEST, TrainSetting, LabResultsSelection, Approach, TrainDatasets
 from non_invasive_fusion.datasets.klinikum import KlinikumNonInvasiveDataset
-from non_invasive_fusion.datasets.mimic import MIMICNonInvasiveDataset
 from non_invasive_fusion.models import ConcatFuser, HypernetFuser, ECGWithLora, ConcatFuserLora, HypernetConcatFuser
 from non_invasive_fusion.utils import create_loaders
 from non_invasive_fusion.train import adapt_config, eval_epoch, prepare_batch
@@ -99,16 +98,6 @@ def evaluate_combinations(model_dir, setting, dataset_type):
             severity=cfg.data.severity,
             use_lab_tests=cfg.data.get('use_lab_tests',True)
         )
-    elif dataset_type == TrainDatasets.MIMIC:
-        dataset = MIMICNonInvasiveDataset(
-            ecg_encoder_type=cfg.ecg_encoder.encoder_type,
-            
-            task=cfg.data.task,    
-            setting=setting,
-            ecg_seconds=cfg.ecg_encoder.seconds,
-            lab_results_selection=LabResultsSelection.ALL,
-            num_of_samples=cfg.data.num_of_samples,
-            use_lab_tests=cfg.data.get('use_lab_tests',True)
         )
     else:
         raise ValueError(f'Wrong dataset: {dataset_type}')

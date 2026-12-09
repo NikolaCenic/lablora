@@ -36,11 +36,6 @@ def load_and_freeze_head(model, cfg, device, fold):
         
         # Explicit dictionary mapping tasks to their pre-trained head paths
         head_paths = {
-            'In-hospital Mortality': '11_19_16:01:02-kunl-MIMIC-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier',
-            'All-cause Mortality-1 years': '11_19_16:01:03-wszz-MIMIC-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier',
-            'Myocardial Infarction': '11_19_16:01:03-vjgv-MIMIC-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier',
-            'Congestive Heart Failure': '11_19_16:01:04-ywwt-MIMIC-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier',
-            'Periphral Vascular Disease': '11_19_17:58:40-julq-MIMIC-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier',
             ECGCheckpoint.DEFAULT:{'Stenosis':{
                         '[0, 70]':'11_29_13:34:46-yfhy-KLINIKUM-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier_0-70',
                         '[0, 90]':'11_29_13:34:46-jhjt-KLINIKUM-Approach.ECG_LORA-ECGEncoderType.OTIS_V2_base_fourier_0-90',

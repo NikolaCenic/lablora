@@ -22,7 +22,6 @@ class HyperNetLayerSelectionStrategy(str, Enum):
 
 class TrainDatasets(str, Enum):
     KLINIKUM = "klinikum"
-    MIMIC = "mimic"
 
 
 class TrainSetting(str, Enum):
@@ -55,34 +54,6 @@ class MIMICPaths(str, Enum):
     READY_LAB_RESULTS_PER_SUBJECT_ID = "/opt/data/mimic/hosp/processed/labevents_per_subject_id"
 
 
-MIMIC_SPLITS = {TrainSetting.TRAIN: '/opt/data/mimic/ecg-lab-test/splits/train.csv',
-                    TrainSetting.VAL:'/opt/data/mimic/ecg-lab-test/splits/val.csv',
-                    TrainSetting.TEST: '/opt/data/mimic/ecg-lab-test/splits/test.csv',}
-
-class MIMICTables(str, Enum):
-    DISCHARGE_SUMMARIES = f"{MIMICPaths.NOTE.value}/raw/note/discharge_with_hadmid.csv.gz"
-    ICD_DESC =  f"{MIMICPaths.HOSP.value}/d_icd_diagnoses.csv.gz"
-    DIAGNOSIS =  f"{MIMICPaths.HOSP.value}/diagnoses_icd.csv.gz"
-    
-    ADDMISIONS = f"{MIMICPaths.HOSP.value}/admissions.csv.gz"
-    PATIENTS = f"{MIMICPaths.HOSP.value}/patients.csv.gz"
-    
-    LAB_RESULTS = f"{MIMICPaths.HOSP.value}/labevents.csv.gz"
-    LAB_RESULTS_DESC = f"{MIMICPaths.HOSP.value}/d_labitems.csv.gz"
-    ALL_ECGS = f"{MIMICPaths.ECG.value}/raw/record_list.csv"
-
-    CXR_SPLIT = f"{MIMICPaths.CXR.value}/mimic-cxr-2.0.0-split.csv.gz"
-    # CXR_LABELS = f'{MIMICPaths.CXR.value}/mimic-cxr-2.0.0-chexpert.csv.gz'
-    CXR_LABELS = f"{MIMICPaths.CXR.value}/processed/mimic_cxr_processed/chest_imagenome-observations.csv"
-    CXR_META = f"{MIMICPaths.CXR.value}/mimic-cxr-2.0.0-metadata.csv.gz"
-
-
-
-KLINIKUM_TASKS = ['stenosis']
-KLINIKUM_SPLITS = {TrainSetting.TEST:lambda fold: '/home/nikolac/stenosis-classification/stenosis_classification/data_scripts/Matched Data/data_resplits/test.csv',
-                #TrainSetting.TEST_REAL_WORLD: '/home/nikolac/stenosis-classification/stenosis_classification/data_scripts/Matched Data/data_splits/test_real_world.csv',
-                TrainSetting.VAL:lambda fold:f'/home/nikolac/stenosis-classification/stenosis_classification/data_scripts/Matched Data/data_resplits/val_fold_{fold}.csv',
-                TrainSetting.TRAIN:lambda fold:f'/home/nikolac/stenosis-classification/stenosis_classification/data_scripts/Matched Data/data_resplits/train_fold_{fold}.csv'}
 
 class KlinikumFiles(str, Enum):
     LAB_TESTS = '/opt/data/CATHLAB/XA_LAB_Study_Values.csv'
