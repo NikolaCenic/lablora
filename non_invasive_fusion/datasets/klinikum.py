@@ -291,27 +291,3 @@ def plot_lab_test_counts_for_folds(fold=0):
     plot_path = f"/home/nikolac/non-invasive-stenosis-cls/non_invasive_fusion/datasets/lab_test_counts_fold_{fold}.png"
     plt.savefig(plot_path)
     print(f"Saved plot to {plot_path}")
-
-if __name__ == '__main__':
-    
-    from torch.utils.data import DataLoader
-    
-    for lab_results_selection in [['Troponin'], ['Potassium'], ['Creatinine'], LabResultsSelection.ALL]:
-        dataset = KlinikumNonInvasiveDataset(setting=TrainSetting.TRAIN, lab_results_selection=lab_results_selection, severity=(50,90))
-    
-        loader = DataLoader(
-                    dataset,
-                    batch_size=10,
-                    shuffle=True,
-                    drop_last=False,
-                    num_workers=8,
-                    pin_memory=True,
-                    collate_fn=dataset.collate_fn,
-                )
-        for i, b in enumerate(loader):
-            print(b['lab_results']['test_idxs'])
-            if i == 5:
-                break            
-        
-                
-    

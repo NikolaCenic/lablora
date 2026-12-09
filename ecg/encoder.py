@@ -208,39 +208,3 @@ class ECGEncoder(nn.Module):
 
 
     
-if __name__ == '__main__':
- 
-    encoder_type = ECGEncoderType.OTIS_V2
-    # encoder_type = ECGEncoderType.HUBERT
-    layer_selection_strategy = HyperNetLayerSelectionStrategy.ALL
-    layer_selection_strategy = [2, 5, 6, 1000]
-    cfg = OmegaConf.create({
-        'encoder_type': encoder_type,
-        'size': 'large',
-        'seconds': 10,
-        'tokens_to_use': ECGTokens.CLS,
-        'checkpoint': ECGCheckpoint.DEFAULT,
-        'freeze': True,
-    })
-    adapters_cfg = OmegaConf.create({'type': AdapterType.LORA, 'layer_selection_strategy': layer_selection_strategy})
-    
-    ecg_encoder = ECGEncoder(cfg=cfg, adapters_cfg=adapters_cfg)
-    bs =2
-    x = torch.rand(bs,1, 12,5000)
-    modules = 3
-    if encoder_type == ECGEncoderType.OTIS_V2:    
-        transform = ECGTransform()
-        x = torch.stack([transform(ecg) for ecg in x])
-        print(x.shape)
-    else:
-        transform = ECGTransformHubert()
-        x = torch.stack([transform(ecg, fs=500) for ecg in x])
-        print(x.shape)
-        
-    num_layers = 24
-    print(num_layers)
-    A = torch.rand(bs, num_layers, modules, ecg_encoder.out_dim, 32)
-    B = torch.rand(bs, num_layers, modules, 32, ecg_encoder.out_dim)
-    y = ecg_encoder.forward_with_adapters(x, scalling=1, A=A, B=B) 
-    print(y.shape)
-    

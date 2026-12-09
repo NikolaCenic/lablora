@@ -158,14 +158,3 @@ def extract_dataset(ecgs, fs=500):
         pandas DataFrame with one row per ECG and one column per feature.
     """
     return pd.DataFrame([ecg_features(x, fs) for x in ecgs], columns=FEATURE_NAMES)
-
-
-if __name__ == "__main__":
-    # Smoke test on a simulated ECG (12 scaled copies of one simulated lead).
-    sim = nk.ecg_simulate(duration=10, sampling_rate=500, heart_rate=70, random_state=0)
-    gains = np.array([1.0, 1.2, 0.4, -1.0, 0.5, 0.8, -0.5, 0.3, 0.9, 1.3, 1.2, 1.0])
-    ecg = gains[:, None] * sim[None, :]
-    df = extract_dataset([ecg])
-    print(f"{df.shape[1]} features, {int(df.isna().sum(axis=1).iloc[0])} missing")
-    print(df.iloc[0][["hr_bpm", "qrs_ms", "qtc_ms", "II_st_j60", "II_t_amp",
-                      "qrs_axis", "qrs_t_angle", "sokolow_lyon"]].round(3))

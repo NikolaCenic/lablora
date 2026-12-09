@@ -108,6 +108,3 @@ def main():
 
     print(f"Running command: {' '.join(cmd)}")
     subprocess.run(cmd, check=True)
-
-if __name__ == "__main__":
-    main()

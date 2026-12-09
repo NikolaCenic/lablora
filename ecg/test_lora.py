@@ -287,25 +287,3 @@ def test_layer_selection_strategy():
             bad_B = torch.randn(1, num_selected + 1, MODULES, RANK, D)
             with pytest.raises(ValueError):
                 forward(encoder, encoder_type, x=x, A=bad_A, B=bad_B, scalling=1.0, preprocess=False)
-
-
-if __name__ == '__main__':
-    print("Running test_beta_zero...")
-    test_beta_zero()
-    print("Running test_alpha_zero...")
-    test_alpha_zero()
-    print("Running test_scaling_zero...")
-    test_scaling_zero()
-    print("Running test_non_zero_adapter_effect...")
-    test_non_zero_adapter_effect()
-    print("Running test_state_cleanup_no_leakage...")
-    test_state_cleanup_no_leakage()
-    print("Running test_batch_independence...")
-    test_batch_independence()
-    print("Running test_equivalence_to_merged_weights...")
-    test_equivalence_to_merged_weights()
-    print("Running test_gradient_flow_and_frozen_backbone...")
-    test_gradient_flow_and_frozen_backbone()
-    print("Running test_layer_selection_strategy...")
-    test_layer_selection_strategy()
-    print("All LoRA tests passed successfully!")

@@ -337,18 +337,3 @@ class HyperModulator(nn.Module):
                     B = (B * attn_weights_B).sum(dim=1)
                     
         return A, B  # A: [BS, L, M, R, d], B: [BS, L, M, d, R]
-
-if __name__ == '__main__':
-    ms = HyperNetModelSize.S
-    model = HyperModulator(in_dim=192,
-                           out_dim=193,
-                           rank=64,
-                           model_size=ms,
-                           num_of_adapters=3,
-                           layer_emb_dim=32,
-                           module_emb_dim=16,
-                           num_of_encoder_layers=12,
-                           merge_adapters=MergeAdapters.RANK_STACK,
-                           max_norm=None,
-                           device='cpu')
-

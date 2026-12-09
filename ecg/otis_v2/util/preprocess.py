@@ -312,7 +312,3 @@ def main():
         torch.save(processed, args.output)
 
     print("Done.")
-
-
-if __name__ == "__main__":
-    main()

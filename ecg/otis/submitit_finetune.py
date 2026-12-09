@@ -122,7 +122,3 @@ def main():
     job = executor.submit(trainer)
 
     print("Submitted job_id:", job.job_id)
-
-
-if __name__ == "__main__":
-    main()

@@ -116,24 +116,3 @@ class LabResultsEncoder(nn.Module):
         return y
     
    
-
-
-
-
-
-
-if __name__ == '__main__':
-        import numpy as np
-        import matplotlib.pyplot as plt
-        import matplotlib.cm as cm
-        import matplotlib.colors as mcolors
-        
-        cfg = OmegaConf.create({"encoder_type": LabResultsEncoderType.FOURIER,
-                                            'freeze':True})
-        model = LabResultsEncoder(cfg)
-        num_tests = 1
-        x = {'test_idxs':torch.randint(low=0, high=50, size=(10, num_tests)),
-            'values':torch.rand(10,num_tests)}
-        y = model(x,  LabResultsTokensToReturn.ALL_STATES)
-        print(y.shape)
-        

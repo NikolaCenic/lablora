@@ -161,15 +161,3 @@ class BioLordCls(nn.Module):
 # ---------------------------------------------------------------------------
 # Demo
 # ---------------------------------------------------------------------------
-
-if __name__ == "__main__":
-    torch.manual_seed(0)
-    #m = BioLordCls()
-    x = {'test_idxs':torch.randint(low=0, high=50, size=(16, 1)), 'values':torch.rand(16,1)}
-    x['values'][0] = 0
-    #y = m(x)
-    #print(y.shape)
-    #exit()
-    m = FourierEmbedding()
-    y= m(x)
-    print(y)

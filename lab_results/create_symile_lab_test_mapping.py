@@ -13,5 +13,3 @@ def create_symile_lab_tests_mapping():
         json.dump({test:i for i, test in enumerate(tests_labels)}, f, indent=4, sort_keys=True)
     print(f'Mapping of SYMILE lab tests written to {outfile}!')
         
-if __name__ == '__main__':
-    create_symile_lab_tests_mapping()
