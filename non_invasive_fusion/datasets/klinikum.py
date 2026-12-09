@@ -6,7 +6,19 @@ import os
 import json
 from lab_results.constants import MASK_LAB_TEST_INDEX
 from torch.utils.data import Dataset
-from lab_results.constants import MASK_LAB_TEST_INDEX
+from typing import Optional
+import pandas as pd
+import wfdb
+from ecg.utils import ECGTransform
+from non_invasive_fusion.constants import (
+    TrainSetting,
+    LabResultsSelection,
+    RELEVANT_LAB_TEST,
+    KLINIKUM_SPLITS,
+    KlinikumFiles,
+)
+from ast import literal_eval
+
 
 def load_lab_test_mapping():
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -91,21 +103,6 @@ class SharedDataset(Dataset):
             'lab_results': lab_results,
             'targets': sample['target'].clone()
         }
-from typing import Optional
-import pandas as pd
-import torch
-import wfdb
-from ecg.utils import ECGTransform
-from non_invasive_fusion.constants import (
-    TrainSetting,
-    LabResultsSelection,
-    RELEVANT_LAB_TEST,
-    KLINIKUM_SPLITS,
-    KlinikumFiles,
-)
-import random
-import json
-from ast import literal_eval
 def load_lab_test_translation():
     with open(KlinikumFiles.LAB_TEST_TRANSLATION_TIMELINE_AND_OCC,'r') as f:
         return json.load(f)

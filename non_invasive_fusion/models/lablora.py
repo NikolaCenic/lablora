@@ -3,7 +3,7 @@ import torch.nn as nn
 from non_invasive_fusion.models.shared import Shared
 from lab_results.encoder import LabResultsEncoder
 from non_invasive_fusion.constants import HyperNetModelSize, HyperNetLayerSelectionStrategy
-from non_invasive_fusion.models.lablora import HyperModulator
+from non_invasive_fusion.models.hypernet import HyperModulator
 from lab_results.constants import LabResultsTokensToReturn
 from ecg.constants import ECGTokens
 from lab_results.constants import MASK_LAB_TEST_INDEX

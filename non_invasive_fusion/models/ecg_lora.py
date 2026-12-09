@@ -3,7 +3,7 @@ import torch.nn as nn
 import math
 from ecg.constants import ECGTokens
 from non_invasive_fusion.models.shared import Shared
-from non_invasive_fusion.models.lablora import kaiming_uniform_manual_
+from non_invasive_fusion.models.hypernet import kaiming_uniform_manual_
 from non_invasive_fusion.constants import HyperNetLayerSelectionStrategy
 
 class ECGWithLora(Shared):
