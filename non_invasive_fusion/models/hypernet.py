@@ -3,7 +3,7 @@ import logging
 import torch
 import torch.nn as nn
 
-from non_invasive_fusion.constants import HyperNetModelSize,MergeAdapters, MergeAdapters
+from non_invasive_fusion.constants import HyperNetModelSize, MergeAdapters
 
 import math
 from typing import Optional
