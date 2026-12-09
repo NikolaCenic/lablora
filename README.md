@@ -19,20 +19,32 @@ pip install -r requirements.txt
 
 ### Training
 
-To start training, navigate to the `non_invasive_fusion` directory and run the training script. We use Hydra for configuration management.
+To start training, navigate to the `non_invasive_fusion` directory and run the training script. We use Hydra for configuration management, meaning you can easily override parameters directly from the command line.
 
 ```bash
 cd non_invasive_fusion
+
+# Default training run
 python train.py
+
+# Example with parameterized options:
+# Set the model approach, number of epochs, batch size, and the stenosis severity threshold
+python train.py approach=adapters epochs=50 batch_size=32 data.severity="[50,90]"
 ```
+You can find and adjust all available configuration parameters in `non_invasive_fusion/config.yaml` or `non_invasive_fusion/config_dataclass.py`.
 
 ### Evaluation
 
-To evaluate a single trained model, use the evaluation script inside `non_invasive_fusion`:
+To evaluate a single trained model, use the evaluation script inside `non_invasive_fusion`. You must provide the path to the directory containing the model checkpoint (`.pt` file) and its corresponding `config.yaml`.
 
 ```bash
 cd non_invasive_fusion
-python eval.py
+
+# Evaluate on the test set (default)
+python eval.py path/to/your/model_dir
+
+# Evaluate on a specific split (e.g., the validation set)
+python eval.py path/to/your/model_dir --setting val
 ```
 
 ### Note
