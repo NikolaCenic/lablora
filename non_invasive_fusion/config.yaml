@@ -2,64 +2,64 @@ defaults:
   - base_config  # explicit reference to your registered schema name
   - _self_
 
-device: cuda:0  # FIX
-seed: 0  # FIX
+device: cuda:0  
+seed: 0 
 epochs: 30
 eval_iterations: 100
-compile: false  # FIX
+compile: false
 embed_dim: # set dynamically
 batch_size: 64 
 workers: 8 
 approach: ADAPTERS
-test: true # FIX
-train: true # FIX
-weighted_loss: false # FIX
+test: true
+train: true
+weighted_loss: false
 
 data:
   source: KLINIKUM
   task: Stenosis
-  severity: [25,90] #null
-  num_of_samples: -1 # FIX
+  severity: [25,90] 
+  num_of_samples: -1 
   num_folds: 5
   require_all_tests: False
   use_lab_tests: True
-  lab_results_selection: RANDOM_SELECTION #uses one in training all in val
+  lab_results_selection: RANDOM_SELECTION 
   relevant_lab_results: # set dynamically
 optim:
   type: ADAMW
   lr: 1e-4
   grad_clip: 3.0 
   weight_decay: 1e-5
-  grad_accumulation: 4 # FIX
-  scheduler: WARMUP_COSINE # FIX
-  warmup_pct: 0.1 # FIX
+  grad_accumulation: 4 
+  scheduler: WARMUP_COSINE 
+  warmup_pct: 0.1 
   lora_reg_weight: 0.0
 
-ecg_encoder:  # FIX
+ecg_encoder:  
   encoder_type: OTIS_V2
   size: base
   checkpoint: STENOSIS
   seconds: 10
   freeze: true
 
-lab_results_encoder:  # FIX
+lab_results_encoder:
   encoder_type: FOURIER 
   freeze: false
 
-fusion_encoder: # only for concat approach
+fusion_encoder: 
   attention_heads: 4
   transformer_layers: 4
 
 adapters:
   hypernet_model_size: M
-  merge_adapters: RANK_STACK # TUNNED
+  merge_adapters: RANK_STACK 
   type: LORA
-  layer_selection_strategy: ALL # TUNNED
+  layer_selection_strategy: ALL
   scalling: 1.0
-  rank: 64 # TUNNED
-  num_of_adapters: 3 # FIXED
-  layer_emb_dim: 64 # TUNNED
-  module_emb_dim: 16 # TUNNED
+  rank: 64 
+  num_of_adapters: 3 
+  layer_emb_dim: 64 
+  module_emb_dim: 16 D
 
   head_in_size:  # set dynamically
   head_use_bias: true
